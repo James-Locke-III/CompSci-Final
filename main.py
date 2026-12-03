@@ -213,10 +213,13 @@ def history_page(state: State) -> Page:
     ]
     
     # Required Loop: Iterating over list of TrajectoryPoint instances
+    log_entries = []
     for pt in state.trajectory_data:
         log_entry = f"Time: {pt.time_step}s | Pos: ({pt.x_pos}m, {pt.y_pos}m) | Vel: ({pt.velocity_x}, {pt.velocity_y})"
-        content.append(log_entry)
-        content.append(LineBreak())
+        log_entries.append(log_entry)
+    
+    # BulletedList puts every entry on its own line
+    content.append(BulletedList(log_entries))
         
     content.append(Button("Back to Arch View", "trajectory_page"))
     content.append(Button("New Simulation", "reset_simulation"))
