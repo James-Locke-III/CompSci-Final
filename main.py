@@ -216,6 +216,7 @@ def history_page(state: State) -> Page:
     for pt in state.trajectory_data:
         log_entry = f"Time: {pt.time_step}s | Pos: ({pt.x_pos}m, {pt.y_pos}m) | Vel: ({pt.velocity_x}, {pt.velocity_y})"
         content.append(log_entry)
+        content.append(LineBreak())
         
     content.append(Button("Back to Arch View", "trajectory_page"))
     content.append(Button("New Simulation", "reset_simulation"))
